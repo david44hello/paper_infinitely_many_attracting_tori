@@ -1,0 +1,980 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Novaes and Pereira's (2025) Torus Version of Hilbert's 16th Problem Has No Finite Bound: One 3D Polynomial Vector Field Has Infinitely Many Attracting Tori},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\title[Infinitely many attracting tori in one polynomial vector field]{Novaes and Pereira's (2025) Torus Version of Hilbert's 16th Problem Has No Finite Bound: One 3D Polynomial Vector Field Has Infinitely Many Attracting Tori}
+\author{Dave Goel}
+\subjclass[2020]{Primary 34C45; Secondary 34C07, 37D10, 37C55}
+\keywords{invariant tori, normally hyperbolic invariant manifolds, polynomial vector fields, Hilbert's 16th problem, averaging, quasiperiodic motion, limit cycles}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25741669}{December 29, 2026, 06:35 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/KDDCC.KBRQL}{mathpreprints.org/KDDCC.KBRQL}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Novaes and Pereira asked, as an extension of Hilbert's 16th problem, whether the number of normally hyperbolic invariant tori of codimension one of a polynomial vector field is bounded in terms of its degree. We prove that in every Euclidean space of dimension at least three there is no such bound once the degree is large enough. A single polynomial vector field of degree at most $159$ in three-dimensional space has infinitely many nested invariant two-dimensional tori in a bounded region, alternately attracting and repelling, and they accumulate on an invariant torus. For almost every value of a parameter in the construction, all sufficiently late tori of the sequence are smooth, the motion on each of them is smoothly conjugate to a linear flow with Diophantine frequencies, and the attraction or repulsion dominates the motion along the torus to every finite order. In each higher dimension there is likewise a single polynomial vector field with infinitely many smooth attracting invariant tori of codimension one. A second construction gives infinitely many smooth attracting tori for polynomial vector fields without equilibria, on the three-dimensional sphere and in three-dimensional space. The mechanism is a second-order averaged drift that has a simple zero in each of infinitely many frequency intervals.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/KDDCC.KBRQL}{mathpreprints.org/KDDCC.KBRQL} and \href{https://github.com/david44hello/paper_infinitely_many_attracting_tori/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-29, 06:35 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25741669}{doi:10.5281/zenodo.25741669} (latest \href{https://doi.org/10.5281/zenodo.25741668}{25741668}) \textperiodcentered{} \href{https://github.com/david44hello/paper_infinitely_many_attracting_tori/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_infinitely_many_attracting_tori/tree/main/lean}}
+\setcounter{footnote}{2}
+
+
+\section{Introduction}
+
+The second part of Hilbert's 16th problem asks for a bound, in terms of the degree, for the number of limit cycles of a polynomial vector field in the plane. Novaes and Pereira \cite{Counting,NP} ask the same question for invariant tori in higher dimensions. For positive integers $d$, $m$ and $j$ let $N^d_j(m)$ be the supremum, over all polynomial vector fields of degree at most $m$ on $\mathbb R^{d+1}$, of the number of absolutely $j$-normally hyperbolic invariant $d$-tori. They ask whether $N^d_j(m)$ is finite \cite[Section~4.2]{Counting}, \cite[Sections~1.3 and~7]{NP}. For tori of higher codimension they show that no such bound can hold in general \cite[Section~7.1]{NP}, so codimension one is the case that remained. For $d=1$ the question contains the planar one, because every hyperbolic limit cycle is an absolutely $j$-normally hyperbolic invariant circle for every $j$, and because the maximal number of limit cycles is reached by hyperbolic ones \cite{GS}, see \cite[Section~1.3]{NP}. Conversely, such a circle is a hyperbolic limit cycle if it contains no equilibria. For $d=2$, Novaes and Pereira \cite{Counting} give lower bounds for the maximal number of normally hyperbolic tori, and Arakaki, Novaes and Pereira \cite{ANP} prove that this maximal number increases strictly with the degree if it is finite. We show that for every $d\ge2$ the answer is negative once the degree is large enough. In fact a single vector field can have infinitely many such tori.
+
+We first fix the terms. Let $\mathcal T$ be an embedded $C^1$ torus that is invariant under a flow $\Phi_t$ on $M$, where $M$ is $\mathbb R^{d+1}$ or $S^3$, and let $j$ be a positive integer. As in \cite[Definition~1]{NP}, we call $\mathcal T$ \emph{absolutely $j$-normally hyperbolic} if there are constants $C,\lambda,\nu>0$ with
+\[
+ \|D\Phi_t|_{T\mathcal T}\|\le C e^{\lambda |t|}\quad(t\in\mathbb R),
+ \qquad
+ \|\overline{D\Phi_t}\|\le C e^{-\nu t}\quad(t\ge0),\qquad
+ \nu>j\lambda .
+\]
+The bar denotes the induced map on the normal quotient $T_{\mathcal T}M/T\mathcal T$, with the Euclidean quotient metric. The constants may depend on the torus and on $j$. We use the same name if the bounds hold after reversing time. The torus is \emph{normally attracting}, or \emph{attracting} for short, if the bounds hold for $j=1$, and \emph{normally repelling}, or \emph{repelling}, if they hold for $j=1$ after reversing time. An invariant torus is \emph{locally maximal} if every full trajectory in a sufficiently small neighborhood belongs to it. A \emph{Diophantine linear flow} on a torus is a flow $x\mapsto x+t\omega$ in angular coordinates such that, for some $\gamma,\tau>0$, $|k\cdot\omega|\ge\gamma|k|^{-\tau}$ for all nonzero integer vectors $k$. Finally, let a sequence of disjoint two-tori lie in a product neighborhood of one side of a two-torus $\mathcal T_\infty$. We call it \emph{nested} if within this neighborhood each torus separates the preceding ones from $\mathcal T_\infty$. Convergence of tori is meant in the Hausdorff distance.
+
+\begin{theorem}\label{thm:main}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+\item There is a polynomial vector field of degree at most $159$ on $\mathbb R^3$ with an infinite sequence of pairwise disjoint, nested, locally maximal invariant two-tori that are alternately attracting and repelling and converge to an invariant two-torus. The field can be chosen so that every torus of the sequence is $C^\infty$ and absolutely $j$-normally hyperbolic for every positive integer $j$, and the flow on it is smoothly conjugate to a Diophantine linear flow.
+\item For every $d\ge2$ there is a polynomial vector field of degree at most $161\cdot2^{d-2}-2$ on $\mathbb R^{d+1}$ with infinitely many $C^\infty$ attracting invariant $d$-tori in a compact set, each of them absolutely $j$-normally hyperbolic for every positive integer $j$.
+\item There are a polynomial vector field without zeros on $\mathbb R^3$ and a polynomial vector field on $\mathbb R^4$ that is tangent to the unit sphere $S^3$ and has no zeros there, such that each of these two flows, on $\mathbb R^3$ and on $S^3$, has infinitely many $C^\infty$ attracting invariant two-tori. Each of these tori is absolutely $j$-normally hyperbolic for every positive integer $j$, and the flow on it is smoothly conjugate to a Diophantine linear flow.
+\end{enumerate}
+\end{theorem}
+
+Part (b) answers the question for all large degrees.
+
+\begin{corollary}\label{cor:count}
+$N^d_j(m)=\infty$ for all integers $d\ge2$, $j\ge1$ and $m\ge161\cdot2^{d-2}-2$.
+\end{corollary}
+
+For smaller degrees, and for $d=1$, Theorem~\ref{thm:main} says nothing. We give no bound for the degrees in part (c). The vector field in part (a) contains a real coefficient $c$, which ranges over a small interval. For every such $c$ and every fixed $j$, all sufficiently late tori of the sequence are absolutely $j$-normally hyperbolic. For almost every $c$, all sufficiently late tori are smooth and carry Diophantine linear flows, and then each of them is absolutely $j$-normally hyperbolic for all $j$ at once.
+
+\paragraph{How a fixed degree produces infinitely many tori.}
+We start with a slow radial coordinate $r>0$ and two angles of
+relative frequency $1/r$. On each band $1/r=2N+s$, for $N$ a large
+integer and $s$ near one of two fixed numbers, Poisson kernels
+supply the Fourier harmonics needed to produce an order-two drift.
+Their widths are proportional to $r$, so the harmonic of order $2N$
+remains significant as the bands approach $r=0$. The limiting drift
+is, up to a factor, a constant plus a multiple of $1/\sin(\pi s)$. For the chosen constants it has exactly
+two zeros in the unit interval, both simple and with opposite stabilities. Averaging to order six leaves an error
+small enough for a graph transform despite the angular shear.
+
+Sections~\ref{sec:resonant-average} and
+\ref{sec:small-shear-graph} construct the tori for every $c$ in a small
+interval and show, for each fixed $j$, that all sufficiently late ones are absolutely $j$-normally hyperbolic. Section~\ref{sec:diophantine-tori} proves the stronger
+simultaneous conclusion for almost every coefficient by a quantitative
+circle conjugacy argument. The polynomial realization in
+Section~\ref{sec:polytransfer} supplies the return-time comparison
+used in the suspension, and raises the dimension, which gives part (b). Section~\ref{sec:nonsingular} changes the kernels
+and the angular coordinate to avoid all equilibria, which gives part (c).
+
+\section{Averaging on the two sequences of bands}\label{sec:resonant-average}
+
+In this section time is the angle $\theta$, increasing at unit speed.
+Both angles have period $2\pi$. We analyze
+\begin{equation}\label{eq:band-start}
+ \begin{aligned}
+ \dot\varphi&=1/r,\\
+ \dot r&=r^K\left(P_a(2\theta)\cos(2\varphi)
+       +rP_a(2\theta+\pi)\sin(2\varphi)\right)+cr^{2K},\\
+ a&=1-r,\qquad
+ P_a(t)=\frac{1-a^2}{1-2a\cos t+a^2}
+       =\sum_{n\in\mathbf Z}a^{|n|}e^{int}.
+ \end{aligned}
+\end{equation}
+Take $K=16$ and $c$ in a small closed interval about
+$c_*=-\pi e^{-2}/(4\sin(13\pi/14))$.
+For large positive integers $N$ use
+\[
+ s=1/r-2N,\qquad \rho=(2N)^{-1},\qquad
+ \eta=\rho^{K-3},\qquad \mu=\rho^{2K-2}.
+\]
+We work near either $s_*=13/14$ or $s_*=1/14$, always on fixed
+intervals independent of $N$.
+
+\paragraph{Return estimate.}
+There are periodic changes of $(\varphi,s)$, leaving $\theta$ fixed,
+of size $O(\eta)$ from the identity, for which the return from
+$\theta=0$ to $2\pi$ takes the form
+\begin{equation}\label{eq:band-return}
+ (x,s)\longmapsto
+ \big(x+\Omega_N(s)+e_N(x,s),\
+       s+\mu F_N(s)+f_N(x,s)\big).
+\end{equation}
+Here $x$ is the new angular coordinate on the section, and dependence
+on $c$ is understood. On a sufficiently small closed interval around
+each $s_*$ and a slightly larger one we have
+\begin{align}
+ \Omega_N(s)&=2\pi(2N+s)+O(\eta^2),\qquad
+ (e_N,f_N)=O(\eta^7),\label{eq:band-error}\\
+ F_N(s)&\longrightarrow F(s)=
+ -2\pi\left(c+\frac{\pi e^{-2}}{4\sin(\pi s)}\right).
+ \label{eq:band-limit}
+\end{align}
+All bounds and convergence here hold with any fixed number of derivatives
+in the section coordinates and $c$. The changes of coordinates obey the
+same derivative convention, uniformly in real $\theta$.
+
+\paragraph{Uniform solution of the averaging equations.}
+Write $y=(\varphi,s)$, $\omega=2N+s$, $V_0=(\omega,0)$ and
+$L=\partial_\theta+\omega\partial_\varphi$. In $y$ the perturbed
+field is $V_0+V_1+V_2$, where $V_1=(0,h)$, $V_2=(0,-cr^{2K-2})$ and
+\[
+ h=2\operatorname{Re}\sum_{n\in\mathbf Z} b_n(s)e^{2i(n\theta+\varphi)},
+ \qquad b_n=-\tfrac12 r^{K-2} a^{|n|}
+        \big(1-ir(-1)^n\big).
+\]
+In complex variables a conjugated coefficient means the holomorphic
+extension of its values on the real axis. On fixed small complex
+discs about $s_*,c_*$ we have $r=\rho/(1+\rho s)$ and
+$|a|\le 1-\rho/2$ for large $N$. Measure a series in
+$e^{2i(n\theta+j\varphi)}$ by the sum of the suprema of the absolute
+values of its coefficients on these discs. This norm is submultiplicative.
+Thus $V_1=O(\eta)$ by a geometric sum, and $V_2=O(\mu)=O(\eta^2)$.
+Shrinking the discs a fixed amount permits any fixed number of
+$s,c$ derivatives by Cauchy's estimate.
+
+For $|j|\le6$, $(n,j)\ne(0,0)$, the divisors
+$2i(n+j(2N+s))$ are bounded away from zero uniformly in $n,N$ on the
+discs, chosen sufficiently small. Indeed $js_*$ is nonintegral for
+$1\le |j|\le6$. Hence for a zero-mean right side $B$ supported
+on these modes the system
+\[
+ (L-DV_0)U=B,\qquad \langle U\rangle=0
+\]
+has a uniformly bounded inverse in this norm. Brackets denote the
+mean over the two angles. Solve first $LU^s=B^s$ and then
+$LU^\varphi=B^\varphi+U^s$ by division on each nonconstant mode.
+
+For the details of the truncation, introduce a scalar $z$ and put
+\[
+ W=y+\sum_{q=1}^6 z^q U_q(\theta,y),\qquad
+ A=V_0+\sum_{q=1}^6 z^q A_q(s).
+\]
+Use $W$ for the old coordinates as functions of the new ones. Require
+the coefficients through order six in
+\begin{equation}\label{eq:band-defect}
+ V_0(W)+z V_1(\theta,W)+z^2V_2(W)
+ -\partial_\theta W-D_yW\,A
+\end{equation}
+to vanish. At order $q$ this asks for
+$(L-DV_0)U_q=B_q-A_q$, where $B_q$ is the coefficient computed
+with $U_q,A_q$ omitted. Take $A_q=\langle B_q\rangle$ and solve
+as above. In particular $B_1=V_1$ and $A_1=0$.
+Inductively $B_q,U_q,A_q$ are $O(\eta^q)$ with $|j|\le q$.
+Indeed $V_0$ is affine and all its terms cancel in the computation
+of $B_q$. The remaining operations at this order use only products
+and derivatives in $y$ of the earlier coefficients and of $V_1,V_2$.
+The orders in each product add to $q$, counting each occurrence of
+$V_i$ with weight $i$. The $\varphi$ frequencies add as well.
+Only finitely many fixed shrinkages of the discs are needed. For
+each fixed $N$ the original Fourier coefficients decay geometrically
+in $|n|$, a property preserved with possibly smaller rate through
+these steps, justifying termwise $\theta$ differentiation.
+
+At $z=1$ the defect is $O(\eta^7)$ uniformly for real $\theta$ on
+smaller fixed complex neighborhoods in $\varphi,s,c$. To see this,
+the only appearances of the large angular speed or of a $\theta$
+derivative are in the canceled coefficients. Taylor expansion of
+$V_1,V_2$ through orders five and four in $W-y$, respectively,
+leaves errors $O(\eta^7)$ there. The omitted products from the finite
+expansions have at least this order. The finite $\varphi$ frequency
+range gives the bounded strip in that angle. Since $D_y W=I+O(\eta)$,
+the change is invertible on a smaller band (on the lift the correction
+is Lipschitz with constant less than one). The transformed field is
+therefore
+\begin{equation}\label{eq:band-averaged}
+ V_0+\sum_{q=2}^6 A_q(s)+O(\eta^7)
+\end{equation}
+with the same uniform derivative bounds.
+
+\paragraph{The surviving radial drift.}
+Set $U_1=(v,u)$, so $Lu=h$ and $Lv=u$. At second order,
+\[
+ A_2^s=-cr^{2K-2}+\langle h_s u+h_\varphi v\rangle .
+\]
+The shear term averages to zero since
+$\langle (L u_\varphi)v\rangle=-\langle u_\varphi u\rangle=0$.
+In the positive $\varphi$ mode the coefficient of $u$ is
+$b_n/(2i(n+\omega))$. Pairing with the opposite mode and using
+$r_s=-r^2$ gives
+\[
+ \langle h_s u\rangle=
+ \sum_n\frac{\operatorname{Im}(\overline{b_n'} b_n)}{n+\omega}
+ =-\frac{r^{2K-2}}4
+       \sum_{n\in\mathbf Z}\frac{(-1)^n a^{2|n|}}{n+2N+s}.
+\]
+Indeed differentiation of the common real factor of $b_n$ contributes
+only to the real part. The remaining imaginary part is
+$r^{2K-4}a^{2|n|}r_s(-1)^n/4$.
+
+The last sum tends to $\pi e^{-2}/\sin(\pi s)$ locally uniformly in
+complex $s$. Reindex by $k=n+2N$. For fixed $k$ the
+weight $a^{2|k-2N|}$ tends uniformly to $e^{-2}$. The weights have
+modulus at most one and their total variation over all $k$ is bounded by
+\[
+ \frac{2|1-a^2|}{1-|a|^2}=O(1).
+\]
+Summation by parts against $(-1)^k$ therefore bounds the two tails
+$|k|>M$ by $O(1/M)$, uniformly in $N$, since $(k+s)^{-1}$ has
+supremum and total variation $O(1/M)$ on each tail. The limiting
+alternating sum of $(k+s)^{-1}$ is $\pi/\sin(\pi s)$, for example by
+integrating $\pi/((z+s)\sin(\pi z))$ on squares centered at zero
+with half-integral half-side tending to infinity. On the horizontal
+edges the cosecant decays exponentially, and on the vertical edges
+its integral is bounded while $(z+s)^{-1}$ tends uniformly to zero.
+Cauchy's estimates now give convergence of all fixed derivatives.
+
+\paragraph{The return.}
+Write $B_N(s)=\sum_{q=2}^6 A_q(s)$.
+Since $\eta^3=o(\mu)$ and $r/\rho\to1$, the preceding calculation
+gives $2\pi B_N^s/\mu\to F$ with all fixed derivatives. In the
+autonomous truncation of \eqref{eq:band-averaged}, let $S(t;s)$ be
+the radial solution starting at $s$. It satisfies
+$S(t;s)=s+O(\mu)$ for $0\le t\le 2\pi$ with all fixed derivatives
+of the error in $s,c$, by the integral equation on a smaller complex disc.
+Define
+\[
+ F_N=\frac{S(2\pi;s)-s}{\mu},\qquad
+ \Omega_N=\int_0^{2\pi}
+ \big(2N+S(t;s)+B_N^\varphi(S(t;s))\big)\,dt .
+\]
+Thus $F_N=2\pi B_N^s/\mu+O(\mu)$ and
+$\Omega_N=2\pi(2N+s)+O(\eta^2)$.
+Restoring the remainder changes these two unscaled return coordinates
+by $O(\eta^7)$, with all fixed derivatives. Indeed the field has
+uniformly bounded positive-order state derivatives, since $2N$ is
+an additive constant. Apply Gronwall's inequality over this fixed time
+and then the differentiated variational equations, including $c$ as
+a constant state. This proves \eqref{eq:band-return}--\eqref{eq:band-limit}.
+At $c=c_*$ the derivative of $F$ at its zero is negative for $13/14$
+and positive for $1/14$. These signs and the straddling of zero on
+the respective intervals persist for $c$ in a fixed small neighborhood.
+
+\section{Invariant circles and their suspensions}\label{sec:small-shear-graph}
+
+We give the estimates on a section and in the time of the polynomial
+field separately. The shear in one return need not be small.
+
+\paragraph{The two return maps.}
+Take $\rho=(2N)^{-1}$, $K=16$, $\eta=\rho^{K-3}$ and
+$\mu=\rho^{2K-2}$. Thus $\eta^7=\rho^{91}=o(\mu^3)$.
+Write $x$ for the transformed angle of \eqref{eq:band-return} and use the
+scaled coordinate $s$ of the averaging calculation. The forward
+map on either band, in a lift of the angular coordinate, is
+\[
+ (x,s)\longmapsto
+ \big(x+\Omega_N(s)+e_N(x,s),\
+      s+\mu F_N(s)+f_N(x,s)\big).
+\]
+We use $\Omega_N'=O(1)$, $\|(e_N,f_N)\|_{C^1}=o(\mu^3)$,
+and convergence of $F_N$ in $C^1$ to
+\[
+ F(s)=-2\pi\left(c+\frac{\pi e^{-2}}{4\sin(\pi s)}\right).
+\]
+Use fixed sufficiently small closed intervals $I$ centered at
+$13/14$ and $1/14$ respectively, with the estimates valid on
+slightly larger bands. At $c=c_*$, $F$ has a simple zero of negative
+derivative at $13/14$ and of positive derivative at $1/14$. The endpoint and derivative signs persist on shrinking the parameter interval about $c_*$. Take
+the forward return in the first band and the inverse return in the
+second. Denote the chosen map by $(X,S)$. It takes the strip
+$\mathbb S^1\times I$ strictly inside itself for all large $N$.
+On both strips there are constants $b,C>0$ independent of $N$ with
+\begin{equation}\label{eq:small-shear-derivatives}
+ |X_x-1|+|S_x|=o(\mu^3),\qquad |X_s|\le C,\qquad
+ 0<S_s\le 1-b\mu .
+\end{equation}
+Indeed the forward radial drift points strictly inwards at the
+ends in the first case and outwards in the second, with margins
+at least a fixed positive multiple of $\mu$. To invert in the
+second case, fix the target angle and solve the first coordinate
+equation for $x$ at each $s$. This is possible by strict monotonicity
+and degree one. The second output is then strictly increasing in
+$s$, with derivative $1+\mu F_N'(s)+o(\mu^3)$, and covers $I$.
+The inverse Jacobian formula gives \eqref{eq:small-shear-derivatives}.
+
+\paragraph{Graph transform.}
+Consider continuous periodic functions $h$ into $I$ of Lipschitz
+constant at most $L=\mu^2$, with the supremum metric.
+The map $A_h(x)=X(x,h(x))$ is a degree-one circle homeomorphism,
+since its lifted difference quotients are $1+O(\mu^2)$.
+Define $Th$ by
+\[
+ (Th)(A_h(x))=S(x,h(x)).
+\]
+Its Lipschitz constant is at most
+\[
+ \big(o(\mu^3)+(1-b\mu)L\big)(1+O(\mu^2))< L.
+\]
+Comparing $Th$ and $Tk$ at $A_h(x)$, insert the value
+$(Tk)(A_k(x))$. The resulting two differences are bounded in sum
+by $(1-b\mu+CL)\|h-k\|_\infty$. Thus $T$ contracts this complete
+space and has a unique fixed graph $h_N$. Its image lies in the
+interior of $I$. For any point in the strip,
+\[
+ |S(x,s)-h_N(X(x,s))|
+ \le(1-b\mu+CL)|s-h_N(x)|.
+\]
+Consequently the graph attracts the strip under the chosen map,
+and any complete orbit remaining there belongs to the graph,
+by applying the estimate from arbitrarily far in the past.
+
+\paragraph{Regularity.}
+Fix an integer $j\ge1$. We show $h_N$ is $C^j$ for every sufficiently
+large $N$ depending on $j$. Start with the constant graph at the
+midpoint of $I$ and iterate. These graphs are smooth. For
+$2\le k\le j+1$, differentiating the defining identity for $Th$
+$k$ times yields
+\[
+ (Th)^{(k)}(A_h(x))
+ =
+ \frac{ S_s-(Th)'(A_h(x))X_s}{(A_h'(x))^k}\,h^{(k)}(x)
+ + R_k(x).
+\]
+The partial derivatives are evaluated at $(x,h(x))$. The remainder
+uses derivatives of $X,S$ through order $k$, derivatives of $h,Th$
+through order $k-1$ and inverse powers of $A_h'$. Indeed the top
+derivative of the input graph occurs only in $S_s h^{(k)}$ on one
+side and $(Th)' X_s h^{(k)}$ on the other. By
+\eqref{eq:small-shear-derivatives} the absolute coefficient is at most
+$(1-b\mu+CL)(1+O_k(\mu^2))\le1-b\mu/2$.
+Induction gives uniform bounds over the iterates through order
+$j+1$ for fixed $N$, since at each step the remainder is bounded
+and the coefficient is strictly contracting. Compactness in $C^j$
+and uniform convergence now prove the claim.
+
+\paragraph{Suspension and actual-time rates.}
+The graph suspends to an embedded invariant two-torus because the
+angular section is a first-return section and the map on the graph
+preserves orientation. The strip estimate makes the torus locally
+maximal as an invariant set. Indeed in a sufficiently small tube
+the section coordinate stays in the strip whenever an orbit crosses
+the section, and the flow angle has positive speed in absolute value
+bounded away from zero for fixed $N$. Thus the torus is isolated
+among invariant tori, by invariance of domain. All the strict strip,
+slope and contraction estimates persist under sufficiently small
+$C^1$ perturbations at fixed $N$, by continuity of first returns in
+a compact flow tube. This also gives persistence of the attracting
+or repelling graph, with no common perturbation size asserted.
+
+For the chosen time direction let $\tau(x)>0$ be the actual return
+duration on the invariant graph. Write $\tau_-,\tau_+$ for its minimum
+and maximum. We use the roof estimate $\tau_+/\tau_-=O(1)$.
+Constants in the following norm comparisons may depend on $N$.
+On the section the derivative tangent to the graph and its reciprocal
+are bounded by $1+C_1\mu^2$ with an absolute-in-$N$ constant $C_1$.
+In quotient coordinates $\Delta s-h_N'(x)\Delta x$ the normal
+derivative is
+\[
+ S_s-h_N'(A_{h_N}(x))X_s ,
+\]
+of absolute value at most $1-b\mu/2$.
+The quotient by the tangent plane of the suspended torus is identified
+at the section with this normal quotient. The derivative of return
+time adds only a flow-direction vector, which vanishes in the quotient.
+
+For clarity, differentiate the identity that flow for time $\tau(x)$
+takes the point on the graph over $x$ to the one over $A_{h_N}(x)$.
+In the tangent frame given by the derivative of the parametrized
+section graph and the velocity, the fixed-time derivative for this
+flight has matrix
+\[
+ \begin{pmatrix} A_{h_N}'(x)&0\\ -\tau'(x)&1\end{pmatrix}.
+\]
+Here $\tau'$ is bounded for fixed $N$. Products for $m$ complete
+flights, as well as their inverses, therefore have norm at most
+$C_N(1+m)(1+C_1\mu^2)^m$ after increasing $C_1$ if necessary.
+Initial and terminal partial flights have bounded derivative and
+inverse derivative by compactness at fixed $N$.
+For elapsed positive time $t$ the number of complete flights lies
+between $t/\tau_+-2$ and $t/\tau_-$. Absorbing the linear factor
+into $C_N e^{m\mu^2}$ gives a tangent growth bound in both time
+directions with exponent $(C_1+1)\mu^2/\tau_-$.
+The forward quotient contracts with exponent at least
+$b\mu/(2\tau_+)$. The same bounds up to constant factors hold
+in ambient Euclidean norms, since all these coordinates are regular
+on the compact torus and the quotient norm agrees with the norm
+of orthogonal projection to the normal space. For every fixed
+finite $j$ the contraction exponent exceeds $j$ times the tangent
+exponent for all sufficiently large $N$. This proves absolute
+$j$-normal hyperbolicity in the sense of Novaes and Pereira,
+Definition~1, in forward time at $13/14$ and reversed time at $1/14$.
+
+\section{Quasiperiodic motion for almost every parameter}
+\label{sec:diophantine-tori}
+
+Fix a sufficiently small nontrivial closed interval of coefficients
+$c$ about $c_*$. For Lebesgue almost every $c$ in this interval, on
+\emph{both} sequences of tori for all sufficiently large $N$ the flow
+is smoothly conjugate in actual time to a constant Diophantine flow.
+Each of these tori is smooth and absolutely normally hyperbolic
+to every finite order. The threshold here depends on $c$.
+
+We give the local circle linearization estimate explicitly to
+track the dependence on the Diophantine constant. All lifts in the
+circle argument use period one. Write $\|t\|_{\mathbf Z}$ for
+distance to an integer, and use the real translation number of
+a lift, namely $\lim_{m\to\infty}(T^m(u)-u)/m$. We use the elementary
+Poincar\'e facts that it is continuous in the uniform topology,
+invariant under conjugacy by degree-one lifts and lies between the
+extreme displacements. Indeed the maximum and minimum displacements
+of iterates are subadditive and superadditive respectively, and
+differ by at most one by monotonicity and periodicity. Division
+by $m$ proves existence and continuity by uniform approximation.
+Conjugacy changes iterate displacements by a bounded amount.
+
+\paragraph{A quantitative local estimate.}
+For sufficiently large $M_0$, let $T(u)=u+\alpha+g(u)$ be a
+$C^{48}$ orientation-preserving circle diffeomorphism lift with
+translation number $\alpha$. Suppose
+\begin{equation}\label{eq:dioph-lin}
+ \|k\alpha\|_{\mathbf Z}\ge M_0^{-1} k^{-2}\quad(k\ge1),
+ \qquad \|g\|_\infty\le M_0^{-20},\qquad
+ \|g\|_{C^{48}}\le M_0^{12}.
+\end{equation}
+There is a $C^1$ conjugacy to translation by $\alpha$ with both
+Lipschitz constants at most $1+O(M_0^{-15})$, uniformly in the
+data. For smooth $T$ the conjugacy is smooth.
+
+Here are details of a Fourier iteration proving this estimate.
+At a step with cutoff $M$ assume the two bounds on $g$ with
+$M$ replacing $M_0$, starting at $M=M_0$. Set
+\[
+ v(u)=\sum_{0<|k|\le M}
+ \frac{\widehat g(k)e^{2\pi iku}}{e^{2\pi ik\alpha}-1},
+ \qquad h(u)=u+v(u).
+\]
+The reciprocal divisors are bounded by $C M_0 |k|^2$, and $M_0\le M$.
+Thus $\|v\|_\infty=O(M^{-16})$, $\|v'\|_\infty=O(M^{-15})$,
+and, for every available integer $r\ge 1$,
+$\|v\|_{C^r}\le C_r M^4\|g\|_{C^r}$ by applying the same sum
+to $g^{(r)}$ and lower derivatives. In particular $h$ is invertible.
+Splitting the Fourier series at $M$ and using the $48$-th derivative
+on the tail gives $\|g'\|_\infty=O(M^{-18})$ and a tail of size
+$O(M^{-35})$ in supremum norm. Consequently
+\[
+ T(h(u))-h(u+\alpha)
+   =\widehat g(0)+g(u+v(u))-g(u)
+       +\sum_{|k|>M}\widehat g(k)e^{2\pi iku}.
+\]
+The left side has a zero, since a strict sign would force the
+translation number of $h^{-1}Th$ to differ from $\alpha$.
+Thus the absolute constant term is bounded by the supremum norm
+of the other terms on the right. Writing
+$h^{-1}Th(u)=u+\alpha+\widetilde g(u)$ and using the Lipschitz
+bound for $h^{-1}$ gives $\|\widetilde g\|_\infty=O(M^{-34})$.
+
+For each available $r\ge2$ we also have
+\begin{equation}\label{eq:dioph-high}
+ 1+\|\widetilde g\|_{C^r}\le C_r M^4(1+\|g\|_{C^r}).
+\end{equation}
+To see this put $H=M^4(1+\|g\|_{C^r})$.
+The derivatives of orders $1\le j\le r$ of $h,T$ have bounds
+$C_r H^{(j-1)/(r-1)}$. Indeed the first derivatives are bounded
+and the highest are $O_r(H)$. Interpolate by Taylor expansion of
+the first derivative at $r-1$ equally spaced points starting at
+the evaluation point with spacing $H^{-1/(r-1)}$, solving the
+fixed Vandermonde system for the scaled coefficients. The scaled
+remainders are bounded by the highest-derivative estimate. These
+bounds pass to $h^{-1}$ by differentiating $h\circ h^{-1}$
+successively and using $h'\ge1/2$. They pass to compositions
+since in a term with outer derivative of order $\ell$ and inner
+orders $j_i$ summing to $j$, the weights satisfy
+$(\ell-1)+\sum_i(j_i-1)=j-1$. This proves \eqref{eq:dioph-high}.
+
+With $r=48$ the new high norm is $O(M^{16})$.
+Both bounds therefore hold at the next cutoff $M^{3/2}$.
+Iterate with $M_i=M_0^{(3/2)^i}$. The successive changes $h_i$
+have summable $C^1$ deviations from the identity with sum
+$O(M_0^{-15})$. The products $h_0\circ\cdots\circ h_i$ converge
+uniformly by their bounded Lipschitz constants. Their derivatives
+converge uniformly too: in the chain rule product each fixed
+factor converges by uniform convergence of the corresponding
+tail compositions, and factors beyond a fixed index have product
+uniformly near one. Derivatives stay between $1-O(M_0^{-15})$
+and $1+O(M_0^{-15})$. Passing to the limit proves the conjugacy.
+
+If $T$ is smooth, \eqref{eq:dioph-high} yields
+$1+\|g_i\|_{C^r}=O_r(M_i^9)$ for each fixed $r$, with constants
+now allowed to depend on $T,M_0$. Indeed $\prod_{\ell<i} M_\ell^4
+\le M_i^8$ and $C_r^i=O_r(M_i)$. The supremum bounds improve to
+$O_p(M_i^{-p})$ for every $p$. Given such a bound with $p\ge20$,
+choose $r>2p+12$ to bound the tail and its derivative by
+$O_p(M_i^{-2p})$. The same low-frequency estimate and constant
+term argument give the next supremum bound $O_p(M_i^{6-2p})$,
+improving $p$ to $(2p-6)2/3$ in terms of $M_{i+1}$.
+Starting at $20$ these exponents tend to infinity.
+It follows that $\|v_i\|_{C^j}=O_{j,p}(M_i^{j+4-p})$
+for each $j$, hence the deviations are summable in every fixed
+norm. For completeness, in the inverse products, which append
+$h_i^{-1}$ on the left, the chain rule at order $j$ multiplies
+the previous highest derivative by $1+O(\|v_i\|_{C^1})$ and adds
+terms bounded by $C_j\|v_i\|_{C^j}$ once the lower derivatives
+are bounded. Here the same small bounds hold for inverse
+deviations by implicit differentiation for large $i$.
+Induction gives bounded derivatives at all orders.
+Compactness in each lower norm and uniqueness of the uniform
+limit give a smooth inverse, hence a smooth conjugacy.
+
+\paragraph{A parameter for the rotations.}
+In either band denote by $s_N(c)$ the zero of $F_N(s,c)$.
+It is simple, stays in the interior, and has derivative in $c$
+bounded above in absolute value and away from zero, by
+\eqref{eq:band-limit}. Its derivatives of each fixed order are
+bounded. For the chosen time direction use
+\[
+ \beta=\pm\big(\Omega_N(s_N(c),c)/(2\pi)-2N\big)
+\]
+with the minus sign for the inverse map. This defines uniformly
+bi-Lipschitz coordinates on the parameter interval, by
+\eqref{eq:band-error} and the implicit function theorem.
+
+We check the estimates needed on the invariant graph, without
+assuming differentiable dependence of that graph on parameters.
+Center the radial coordinate at $s_N(c)$ by writing $w=s-s_N(c)$.
+On a common smaller strip $|w|\le d_0$ the chosen map now reads
+\[
+ X=x+U(w,c)+e(x,w,c),\qquad
+ W=w+\mu V(w,c)+f(x,w,c).
+\]
+Here $V(0,c)=0$, $V_w\le-b<0$, $U(0,c)=2\pi\beta$ modulo a
+fixed multiple of $2\pi$, and all derivatives of positive order
+of $U,V$ are bounded at each fixed order uniformly in $N$.
+The errors are $o(\mu^3)$ at every fixed order, including derivatives
+in $c$. For the inverse map let $\mu V^{\mathrm f}(w,c)$ be the radial displacement of the
+forward map, so that $V^{\mathrm f}_w>0$ in this band. First invert the error-free radial map
+$w\mapsto w+\mu V^{\mathrm f}(w,c)$ and subtract the angular shift evaluated
+at that inverse. Then $V$ is $-V^{\mathrm f}$ evaluated at the inverse, so its derivatives are
+bounded. Adding the errors changes this inverse map by $o(\mu^3)$
+in all fixed norms by implicit differentiation on a slightly
+larger strip, since the inverse Jacobians are uniformly bounded.
+
+Write the centered invariant graph as $w=k_c(x)$. Then
+\begin{equation}\label{eq:dioph-graph}
+ \|k_c\|_{C^{48}}=O(\mu^2),\qquad
+ \|k_c-k_{c'}\|_\infty\le C\mu |c-c'|.
+\end{equation}
+Indeed iterate the graph transform from zero. The supremum bound
+follows from the $o(\mu^3)$ displacement at zero and contraction
+by $1-b\mu/2$, and the slope bound was proved above. For each
+$2\le j\le48$ the remainder in the differentiated graph identity
+is $O_j(\mu^3)$ if the lower derivatives of both graphs are
+$O(\mu^2)$. Terms involving the errors obey that bound. All other
+remainder terms from $V$ contain the factor $\mu$ and an input
+derivative. In the angular composition each remaining term beyond
+the two principal terms contains an output derivative and at least
+one input derivative, both $O(\mu^2)$. The highest coefficient
+contracts by $1-b\mu/2$, proving the asserted bound by induction
+and compactness using one further derivative. For the second
+estimate compare the two transforms on the same fixed graph
+$k_{c'}$. The change in $W$ is $O(\mu^3)|c-c'|$ since
+$V_c(0,c)=0$, and that in $X$ costs at most
+$O(\mu^2)|c-c'|$ after multiplication by the slope bound.
+The contraction estimate proves \eqref{eq:dioph-graph}.
+
+Thus in coordinate $u=x/(2\pi)$, removing the fixed integer
+translation, the circle lift on this graph is
+\[
+ T_\beta(u)=u+\beta+p_\beta(u),\qquad
+ \|p_\beta\|_{C^{48}}\le C\mu^2,\qquad
+ \|p_\beta-p_{\beta'}\|_\infty\le C\mu|\beta-\beta'|.
+\]
+For the last inequality use bounded mixed derivatives of $U$
+in $U(k_c,c)-U(0,c)$ together with \eqref{eq:dioph-graph}.
+
+\paragraph{Length of the exceptional set.}
+Write $\alpha(\beta)$ for the translation number. It is continuous
+and $|\alpha(\beta)-\beta|\le C\mu^2$. In the bounded interval
+of attained frequencies those failing
+$\|k\alpha\|_{\mathbf Z}\ge N^{-2}k^{-2}$ for some $k\ge1$
+have total length $O(N^{-2})$, by summing $O(k+1)$ intervals
+of length $2N^{-2} k^{-3}$ at each $k$.
+On the closed set of good parameters the local estimate applies
+with $M_0=N^2$ and $g=\beta-\alpha(\beta)+p_\beta$, since
+$\mu^2=(2N)^{-60}$. For any good $\beta$ conjugate both its lift
+and the lift at $\beta'$ by the conjugacy for $\beta$. The extreme
+displacement bound gives
+\[
+ |\alpha(\beta')-\alpha(\beta)|
+ \le(1+O(N^{-30}))(1+C\mu)|\beta'-\beta|.
+\]
+The image of the good set has length at least the length of
+the $\beta$ interval minus $O(\mu^2+N^{-2})$. Since the displayed
+Lipschitz bound holds on that set, its own length is at least
+the length of the interval minus $O(N^{-2})$. Passing back to
+$c$ preserves this exceptional length estimate. Summing over
+both bands and all large $N$, the first Borel--Cantelli lemma
+gives good frequencies in both bands eventually for almost every $c$.
+
+\paragraph{Smoothness and the original clock.}
+Fix any one of these good circles. The $C^1$ conjugacy bounds the
+tangent derivatives of all positive and negative iterates by one
+constant. This upgrades the invariant graph to $C^\infty$.
+Indeed fix any $j\ge2$. In the differentiated graph identity for
+the $m$-th iterate the numerator of the highest coefficient at the
+fixed graph is the product of the normal quotient factors and
+the denominator is the $j$-th power of the tangent derivative
+in the base coordinate. Thus its absolute value tends uniformly
+to zero as $m\to\infty$. Fix $m$ making it less than $1/2$.
+The original smooth graph iterates converge in $C^1$ by their
+uniform $C^2$ bound at this fixed sufficiently large $N$ and
+uniform convergence. Hence the coefficient for steps of length
+$m$ along these iterates is eventually bounded by $3/4$,
+by continuity in the two first jets. Induction on $j$ bounds the
+remainders by the lower derivative bounds, and iteration along
+each residue class modulo $m$ bounds the $j$-th derivatives.
+This works at every order, and compactness proves smoothness.
+
+The circle map is now smooth, so the smooth part of the local
+estimate applies. In its rotation coordinate let $\tau(u)$ be the
+actual smooth positive return duration and $\bar\tau$ its mean.
+The equation
+\[
+ v(u+\alpha)-v(u)=\tau(u)-\bar\tau
+\]
+has a smooth periodic solution by Fourier division, since the
+reciprocal divisors grow at most quadratically and the Fourier
+coefficients decay faster than every power. Adding $v(u)$ to
+the suspension time identifies this flow smoothly with the
+constant-roof suspension, a linear flow with frequencies
+$(1,\alpha)/\bar\tau$ in unit-period coordinates. Reversing
+the chosen time direction if necessary only changes the overall
+sign. All tangent derivatives of the flow of order one are
+therefore bounded uniformly in time on this torus. The normal
+contraction in the chosen direction is exponential as before, with some exponent $\nu>0$.
+For each $j$ every $\lambda$ with $0<\lambda<\nu/j$ is therefore admissible.
+This proves absolute $j$-normal hyperbolicity for every $j$ on each good torus.
+
+\section{Polynomial realization and higher dimensions}
+\label{sec:polytransfer}
+
+\paragraph{A polynomial on three-space.}
+Write the coordinates as $X,Y,Z$, and set
+\[
+ B=X^2+Y^2,\quad U=B-3,\quad V=U^2+Z^2,\quad r=V-1,\quad a=1-r .
+\]
+For $|r|<1/2$ we have $B>0$. The angles
+$\theta=\arg(X+iY)$ and $\varphi=\arg(U+iZ)$ together with $r$
+give product coordinates on this collar. Indeed
+$U+iZ=\sqrt{1+r}\,e^{i\varphi}$ and $X+iY=\sqrt{3+U}\,e^{i\theta}$.
+Use the following polynomials:
+\[
+ D_\pm=B(1+a^2)\mp 2a(X^2-Y^2),\qquad
+ W=4BrV^2D_+D_- .
+\]
+In $0<r<1/2$ both $D_\pm$ are strictly positive. Define there
+\[
+ g=r^K(1-a^2)\frac B V
+ \left(\frac{U^2-Z^2}{D_+}+\frac{2rUZ}{D_-}\right)+cr^{2K}.
+\]
+This is precisely the radial right hand side of \eqref{eq:band-start}.
+Put
+\[
+ Q=\frac{Ug}{2V}-\frac Zr,\qquad
+ \begin{pmatrix}\dot X\\ \dot Y\\ \dot Z\end{pmatrix}
+ =W\begin{pmatrix}
+ XQ/(2B)-Y\\ YQ/(2B)+X\\ Zg/(2V)+U/r
+ \end{pmatrix}.
+\]
+All denominators cancel. Use the resulting polynomials on the whole
+space. Their degrees are at most $159$: $D_\pm$ have degree at most
+$10$, $W$ at most $34$, and the $cr^{32}$ terms have degree at most
+$34+128+1-4=159$ in the last component and
+$34+128+2+1-4-2=159$ in the first two. For the other terms,
+$W(g-cr^{32})$ has degree at most $34+64+8+2-4+7-10=101$
+using the displayed factors and cancellation with $D_\pm$. The remaining terms, such as $WY$ and $WXZ/(2Br)$, have degree at most $35$.
+Direct differentiation gives
+\[
+ \dot\theta=W,\qquad \dot\varphi=W/r,\qquad \dot r=Wg .
+\]
+In particular $r=0$ is invariant by polynomial continuation, and on
+the positive collar the angular equations are exactly those of
+Section~\ref{sec:resonant-average}.
+
+\paragraph{Return times and separation.}
+Fix a sufficiently small closed parameter interval about $c_*$
+so that both bands retain strict inward or outward drift at the ends
+and strict derivative sign throughout, with margins independent of $c$.
+The simple zeros can move within the bands. Use the section and
+suspensions of Section~\ref{sec:small-shear-graph}.
+Over a whole flight on each torus, $1/r-2N$ stays in a slightly
+larger interval about the corresponding $s_*$, still compactly
+contained in $(0,1)$ and disjoint from the other interval.
+Indeed the transformed radial equation has drift $O(\mu)$ over
+one turn and the change in this coordinate is $O(\eta)$.
+Hence the tori are in disjoint shells and $r/\rho\to1$ uniformly.
+Since
+\[
+ D_\pm/B=r^2+2(1-r)(1\mp\cos(2\theta)),
+\]
+the positive speed $W$ on either shell is comparable uniformly to
+\[
+ \rho\,\big(\rho^2+1-\cos(2\theta)\big)
+        \big(\rho^2+1+\cos(2\theta)\big).
+\]
+Integrating the reciprocal in $\theta$ over one turn gives the
+required bounded ratio of the longest and shortest return durations
+on each torus, also for the reversed direction.
+
+Each suspended torus projects onto the angular torus with degree
+one up to orientation. Indeed $\theta$ fibers the suspension over
+the circle, and on one section the $\varphi$ projection of the
+invariant circle has degree one by its graph description and the
+near-identity change of coordinates. These two degrees give absolute
+degree one on the torus, by using a fiber and a loop going once
+around the base as homology generators.
+Consequently these surfaces converge in Hausdorff distance to $r=0$.
+Each separates the two ends of its shell: a segment at fixed
+regular angular value crossing the shell has odd intersection number,
+and all paths between the boundary tori have the same parity, since
+a closed loop in the shell deforms into its boundary.
+The surfaces are therefore nested in the collar, alternating in
+stability as the radial coordinate decreases. Taking $c$ as in Section~\ref{sec:diophantine-tori}
+and omitting finitely many tori proves part (a) of Theorem~\ref{thm:main}.
+
+\paragraph{Raising the dimension.}
+We give an exact lift, related to the dimension increase in
+\cite[Theorem~C and Section~7]{NP}. Suppose $\dot y=G(y)$ in $\mathbb R^p$ has
+the indicated tori in a common compact set. Introduce $(u,v)$ in
+place of $y_1$, with $L=u^2+v^2$, $y_1=L-b$, taking $b$ so large that
+$y_1+b>1$ throughout this set. Use
+\[
+ \dot u=uG_1(y)-v,\quad \dot v=vG_1(y)+u,\qquad
+ \dot y_i=2L G_i(y)\quad(2\le i\le p).
+\]
+This polynomial field has degree at most $2\deg G+2$.
+On the collar in question the equations are exactly
+$\dot y=2(y_1+b)G(y)$ and $\dot{\arg}(u+iv)=1$.
+Every torus lifts to its product with a circle, with the same
+codimension. Compactness of the union's closure and local maximality
+of each invariant torus persist.
+
+For clarity, a time multiplier $m(y)=2(y_1+b)$ on this compact set
+lies between fixed constants $l>0$ and $h<\infty$.
+Writing $\Phi_t$ for the old flow, the new old-time coordinate $T$
+is determined by
+\[
+ t=\int_0^T m(\Phi_\sigma y)^{-1}\,d\sigma .
+\]
+For $t\ge0$, $lt\le T\le ht$, with corresponding absolute-value
+bounds for negative time. Differentiation in the starting point adds
+a vector along the flow in the derivative of $\Phi_{T(t,y)}y$,
+so a quotient contraction exponent $\nu$ becomes at least $l\nu$.
+If old tangent growth is at most $C e^{\lambda|t|}$ with $\lambda>0$,
+implicit differentiation along the torus bounds the extra term by
+a constant times $1+\int_0^{|T|}e^{\lambda s}\,ds$. Thus $h\lambda$
+is a valid new tangent exponent. The independent angular factor
+has bounded derivatives. In particular divergence of the ratio
+of normal contraction to tangent growth exponents is preserved,
+as is domination at all finite orders when the tangent exponent
+can be arbitrarily small on an individual torus.
+Starting from the field in three-space, of degree at most $159=161\cdot2^{0}-2$, iteration gives
+the asserted field on $\mathbb R^{d+1}$, of degree at most $161\cdot2^{d-2}-2$, because
+$2(161\cdot2^{d-2}-2)+2=161\cdot2^{d-1}-2$. This proves part (b) of Theorem~\ref{thm:main}
+and Corollary~\ref{cor:count}.
+
+\section{A nowhere vanishing field in three dimensions}
+\label{sec:nonsingular}
+
+We give a second example in which even the limiting torus is free of
+equilibria. A single nowhere vanishing polynomial vector field tangent
+to the unit three-sphere has infinitely many disjoint normally attracting
+two-tori accumulating on a regular invariant two-torus. The same holds
+in three-space, with all these tori in a common compact set. As before,
+each fixed finite order of normal domination holds on the tail of the
+sequence. We use just the attracting band near $s_*=13/14$.
+
+\paragraph{One kernel.}
+Use $K=16$, $a=(1+r)(1-r)^2$, $M=(1-r^2)^2$, and
+$b=(1-a^2)/r$, a polynomial with $b(0)=2$. In $\theta$-time, for
+small positive $r$, replace \eqref{eq:band-start} by
+\begin{equation}\label{eq:nonsingular-angles}
+ \begin{aligned}
+ \varphi'&=1/r+r^{119}/b^2,\\
+ r'&=M\big[r^K P_a(2\theta)
+       \big(\cos(2\varphi)-r\sin(2\varphi)\big)+cr^{2K}\big].
+ \end{aligned}
+\end{equation}
+Keep $s,\rho,\eta,\mu$ as in Section~\ref{sec:resonant-average}.
+We allow $c$ to vary on a bounded interval specified below.
+The angular correction is $O(\rho^{119})$ on the same complex
+$s$ discs and can be included directly in the remainder. The radial
+coefficient of $e^{2i(n\theta+\varphi)}$ in $s'$ is now
+\[
+ b_n=-\tfrac12 M r^{K-2} a^{|n|}(1+ir).
+\]
+Since $a=1-r+O(r^2)$, the bound $|a|\le1-\rho/2$ still holds.
+The homological equations and their estimates are unchanged.
+The real factor $M$ contributes no imaginary part when differentiated.
+Thus the second-order radial term is
+\[
+ r^{2K-2}\left[-cM+\frac{M^2}{4}
+        \sum_{n\in\mathbf Z}\frac{a^{2|n|}}{n+2N+s}\right].
+\]
+Here the sign reverses in the sum because the sine coefficient is
+negative, and there is no shift by $\pi$.
+
+The sum now tends locally uniformly on the complex discs to
+\[
+ \pi e^{-2}\cot(\pi s)+C_0,\qquad
+ C_0=\int_0^\infty
+       \frac{e^{-2|x-1|}-e^{-2(1+x)}}{x}\,dx.
+\]
+To verify this, put $m=2N$ and $w_k=a^{2|k-m|}$.
+Pair positive and negative $k=n+m$ after subtracting the central
+weight $w_0$. The symmetric sum of $w_0/(k+s)$ is
+$w_0\pi\cot(\pi s)$ by the partial fraction expansion of the cotangent,
+and $w_0\to e^{-2}$. In the rest replace $1/(k+s)$ by $1/k$ for
+$k\ne0$. The cost is
+\[
+ O\left(\sum_{k\ge1}\frac{\min(k/m,1)}{k^2}\right)=o(1)
+\]
+since successive weights differ by $O(1/m)$ and have modulus at most
+one. What remains is $\sum_{k\ge1}(w_k-w_{-k})/k$. This is a Riemann
+sum at $x=k/m$ for the displayed integral, because
+$m\log a\to-1$ uniformly. The part $k\le\delta m$ is $O(\delta)$
+by the successive-difference bound. For $k\ge A m$ with $A>2$,
+the geometric estimate on $|a|$ bounds the tail by $O(e^{-A/2})$.
+These estimates prove uniform convergence, also with fixed derivatives
+on smaller discs by Cauchy's formula.
+
+Consequently \eqref{eq:band-return} and \eqref{eq:band-error}
+hold with the new limit
+\[
+ F(s)=2\pi\left(-c+\frac{\pi e^{-2}\cot(\pi s)+C_0}{4}\right).
+\]
+Take $c=(\pi e^{-2}\cot(\pi s_*)+C_0)/4$.
+The derivative at the zero is strictly negative, and the inward
+inequalities persist over a small closed interval of $c$ about this
+value. Section~\ref{sec:small-shear-graph} therefore gives the
+attracting graphs. It remains to realize these equations without
+introducing equilibrium points.
+
+\paragraph{A change of angular coordinate.}
+On the unit sphere $|z_1|^2+|z_2|^2=1$ in $\mathbf C^2$ put
+\[
+ r=2|z_1|^2-1,\qquad \psi=\arg z_1,\qquad \varphi=\arg z_2
+\]
+where both angles exist. For $r$ positive and small define $\psi$
+in terms of the model angle $\theta$ by
+\[
+ e^{2i\psi}=\frac{e^{2i\theta}-a}{1-a e^{2i\theta}},
+ \qquad \psi(0,r)=0 .
+\]
+Use the increasing lift, which descends to a diffeomorphism of the
+circle of length $2\pi$. Put $H=1+2a\cos(2\psi)+a^2$. Then
+\[
+ \psi_\theta=P_a(2\theta),\qquad
+ \psi_r=\frac{a'(r)\sin(2\psi)}{1-a^2},\qquad
+ rP_a(2\theta)=H/b .
+\]
+Change the time by $\dot\theta=b^2 r$ and set
+\[
+ J=\cos(2\varphi)-r\sin(2\varphi),\qquad
+ E=M\big(r^K HJ+cb r^{2K+1}\big).
+\]
+The resulting formulas on the sphere are
+\begin{equation}\label{eq:nonsingular-hopf}
+ \dot r=bE,\qquad
+ \dot\psi=bH+a'(r)\sin(2\psi)\,E/r,\qquad
+ \dot\varphi=b^2+r^{120}.
+\end{equation}
+We use these expressions globally without inverting the angular
+change outside the bands. In complex coordinates the field is
+\[
+ \dot z_1=z_1\left(\frac{bE}{2(1+r)}+i\dot\psi\right),\qquad
+ \dot z_2=z_2\left(-\frac{bE}{2(1-r)}+i\dot\varphi\right).
+\]
+These are restrictions of real polynomial components. Indeed
+$H$ is polynomial since $e^{2i\psi}=2z_1^2/(1+r)$ and $1+r$
+divides $a$. Similarly $e^{2i\varphi}=2z_2^2/(1-r)$, so $(1-r)J$
+is polynomial. The factor $M$ makes $E$ divisible by both $1+r$
+and $1-r$ after this substitution, and $r^K$ divides $E$ as well.
+All displayed quotients therefore cancel. Tangency follows on the angle chart and hence everywhere. We check the two axes and their complement. On $z_1=0$ we have $r=-1$, $a=0$, $b=-1$ and $E=0$, hence $\dot\varphi=b^2+r^{120}=2$. On $z_2=0$ we have $r=1$, $a=0$, $b=1$ and $E=0$, hence $\dot\psi=1$. Everywhere off $z_2=0$ the angular speed $\dot\varphi=b^2+r^{120}$ is positive, even at a possible zero of $b$, since $b(0)=2$.
+This proves global nonvanishing. The torus $r=0$ is invariant.
+
+On the suspended graphs $r/\rho\to1$ uniformly, by the bounds on
+the coordinate change and on the motion during one turn. Thus the
+actual time per turn, the integral of $1/(b^2r)$ in $\theta$, is
+uniformly comparable to $1/\rho$. This verifies the return-time
+ratio used for absolute normal hyperbolicity. The angular changes
+are diffeomorphisms on each band, even though their derivatives
+need not have uniform bounds across bands. The tori converge in
+Hausdorff distance to $r=0$: they lie in shrinking product collars
+and project onto the angular torus in $(\psi,\varphi)$.
+For the last assertion, in $(\theta,\varphi)$ the projection has
+degree one, by suspension of a graph and the near-identity change
+on the section. More explicitly, the projection to $\theta$ is a
+fibration and the angular projection of a section circle has degree
+one, giving degree one on the torus up to orientation. Interpolating
+$a$ to zero in the angular change gives a homotopy to that projection.
+
+Finally use stereographic projection from a point with $z_2=0$. There $r=1$, so the pole
+stays away from the tori, which lie near $r=0$.
+The vector field becomes rational on $\mathbf R^3$, with denominators
+powers of $1+|X|^2$ by the inverse stereographic formula. Clearing
+them by a common positive power preserves nonvanishing, the tori
+and their returns. On a compact collar of $r=0$ this extra multiplier
+is bounded above and away from zero, so the same return-time ratio
+estimate applies. This gives the asserted polynomial field on
+three-space.
+
+For both realizations the argument of Section~\ref{sec:diophantine-tori}
+also applies on this single band. Indeed $F_c=-2\pi$ and $F_s$
+is bounded away from zero on the band. The return estimates hold
+with the same errors in every fixed derivative, and each actual
+return duration is smooth in section coordinates for fixed $N$.
+Thus for almost every $c$ in the indicated small interval, all
+sufficiently late attracting tori are smooth and carry Diophantine
+linear flows up to smooth conjugacy in the respective actual times. This proves part (c) of
+Theorem~\ref{thm:main}.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{ANP} L.~Q.~Arakaki, D.~D.~Novaes and P.~C.~C.~R.~Pereira, \emph{Variation in the number of normally hyperbolic limit tori in 3D polynomial vector fields via time reparametrization and Hopf-zero bifurcation}, NoDEA Nonlinear Differential Equations Appl. \textbf{33} (2026), no.~3, Paper No.~80, \href{https://doi.org/10.1007/s00030-026-01220-4}{doi:10.1007/s00030-026-01220-4}.
+\bibitem{GS} A.~Gasull and P.~Santana, \emph{A note on Hilbert 16th problem}, Proc. Amer. Math. Soc. \textbf{153} (2025), no.~2, 669--677.
+\bibitem{Counting} D.~D.~Novaes and P.~C.~C.~R.~Pereira,
+\emph{A version of Hilbert's 16th problem for 3D polynomial vector fields:
+counting isolated invariant tori}, Math. Nachr. \textbf{298} (2025),
+709--717, \href{https://arxiv.org/abs/2212.12006}{arXiv:2212.12006}.
+\bibitem{NP} D.~D.~Novaes and P.~C.~C.~R.~Pereira,
+\emph{Weakly normally hyperbolic invariant tori: persistence and an
+averaging principle}, \href{https://arxiv.org/abs/2608.00812v1}{arXiv:2608.00812v1}.
+\end{thebibliography}
+
+\end{document}
