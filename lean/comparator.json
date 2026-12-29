@@ -1,0 +1,16 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "AttractingTori.Paper.theorem_1_1_a",
+    "AttractingTori.Paper.theorem_1_1_b",
+    "AttractingTori.Paper.theorem_1_1_c",
+    "AttractingTori.Paper.corollary_1_2"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

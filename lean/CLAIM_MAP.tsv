@@ -1,0 +1,5 @@
+paper_label	section	lean_name	file	status	inputs
+Theorem 1.1(a)	Section 1 (thm:main)	AttractingTori.Paper.theorem_1_1_a	AttractingTori/Paper/Statements.lean	PROVED_UNCONDITIONAL	none (standard Lean axioms only)
+Theorem 1.1(b)	Section 1 (thm:main)	AttractingTori.Paper.theorem_1_1_b	AttractingTori/Paper/Statements.lean	PROVED_UNCONDITIONAL	none (standard Lean axioms only)
+Theorem 1.1(c)	Section 1 (thm:main)	AttractingTori.Paper.theorem_1_1_c	AttractingTori/Paper/Statements.lean	PROVED_UNCONDITIONAL	none (standard Lean axioms only)
+Corollary 1.2	Section 1 (cor:count)	AttractingTori.Paper.corollary_1_2	AttractingTori/Paper/Statements.lean	PROVED_UNCONDITIONAL	none (standard Lean axioms only)
